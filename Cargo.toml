@@ -1,0 +1,39 @@
+[package]
+name = "ha-trace"
+version = "0.1.0"
+edition = "2021"
+authors = ["ha-trace contributors"]
+license = "MIT"
+publish = false
+description = "Home Assistant cause tracer: why did this light turn on? (client-side Rust/WebAssembly)"
+readme = "README.md"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "ha-trace"
+path = "src/main.rs"
+
+[dependencies]
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Window", "Document", "Element", "HtmlElement", "Node", "Event", "EventTarget",
+    "HtmlCanvasElement", "CanvasRenderingContext2d", "TextMetrics", "Path2d", "DomRect",
+    "PointerEvent", "MouseEvent", "WheelEvent", "DragEvent", "DataTransfer",
+    "File", "FileList", "HtmlInputElement", "Blob", "BlobPropertyBag", "Url",
+    "HtmlAnchorElement", "Navigator", "Clipboard", "CssStyleDeclaration", "ResizeObserver"
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
